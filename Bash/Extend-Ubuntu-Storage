@@ -1,0 +1,11 @@
+#!/bin/bash
+# extend-storage.sh
+
+# Resizes the partition to use all available space on the disk
+sudo growpart /dev/sda 3
+
+# Resizes the physical volume to be aware of all available space in sda3
+sudo pvresize /dev/sda3
+
+# Extends the logical volume to use all 22.2G of available space in sda3
+sudo lvextend -L 22.2G /dev/ubuntu-vg/ubuntu-lv
